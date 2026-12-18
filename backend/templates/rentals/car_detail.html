@@ -1,0 +1,30 @@
+{% extends "rentals/base.html" %}
+
+{% block title %}{{ car.year }} {{ car.make }} {{ car.model }} — LongDriveGo{% endblock %}
+{% block content %}
+<section class="detail-page">
+    <a class="back-link" href="{% url 'rentals:car-list' %}">← Back to cars</a>
+    <div class="detail-layout">
+        <div class="detail-art" aria-hidden="true">
+            <span class="vehicle-emblem">LD</span>
+            <span class="vehicle-shape"></span>
+        </div>
+        <div class="detail-copy">
+            <p class="eyebrow">{{ car.hub.city }} PICKUP HUB</p>
+            <h1 class="page-title">{{ car.year }} {{ car.make }} <em>{{ car.model }}</em></h1>
+            <p class="detail-rate"><strong>{{ car.daily_rate|floatformat:2 }}</strong> <span>per day</span></p>
+            <div class="spec-list">
+                <p><span>Seats</span><strong>{{ car.seats }}</strong></p>
+                <p><span>Transmission</span><strong>{{ car.get_transmission_display }}</strong></p>
+                <p><span>Fuel</span><strong>{{ car.get_fuel_type_display }}</strong></p>
+                <p><span>Pickup</span><strong>{{ car.hub.name }}, {{ car.hub.city }}</strong></p>
+            </div>
+            {% if car.is_available %}
+            <a class="button-primary" href="{% url 'rentals:book-car' car.pk %}">Choose dates <span aria-hidden="true">→</span></a>
+            {% else %}
+            <p class="unavailable-note">This car is currently unavailable.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

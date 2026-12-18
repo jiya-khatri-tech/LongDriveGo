@@ -1,0 +1,12 @@
+{% extends "rentals/form_page.html" %}
+
+{% block title %}Sign in — LongDriveGo{% endblock %}
+{% block eyebrow %}WELCOME BACK{% endblock %}
+{% block heading %}Your next trip awaits.{% endblock %}
+{% block intro %}Sign in to manage your bookings and get back on the road.{% endblock %}
+{% block form_actions %}
+<button class="button-primary form-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+{% endblock %}
+{% block form_footer %}
+<p class="form-footer">New to LongDriveGo? <a href="{% url 'rentals:register' %}">Create an account</a></p>
+{% endblock %}

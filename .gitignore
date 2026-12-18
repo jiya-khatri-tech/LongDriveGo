@@ -1,0 +1,11 @@
+.env
+backend/.env
+__pycache__/
+*.py[cod]
+backend/db.sqlite3
+backend/staticfiles/
+backend/media/
+backend/venv/
+backend/.venv/
+web/node_modules/
+web/dist/

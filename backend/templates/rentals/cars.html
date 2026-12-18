@@ -1,0 +1,38 @@
+{% extends "rentals/base.html" %}
+
+{% block title %}Our cars — LongDriveGo{% endblock %}
+{% block content %}
+<section class="listing-page">
+    <header class="page-heading">
+        <p class="eyebrow">THE LONGDRIVEGO FLEET</p>
+        <h1 class="page-title">Choose your <em>way out.</em></h1>
+        <p>Comfortable, road-ready cars, based at hubs close to you.</p>
+    </header>
+    <div class="car-grid">
+        {% for car in cars %}
+        <article class="car-card">
+            <a class="car-card-image" href="{% url 'rentals:car-detail' car.pk %}" aria-label="View {{ car.year }} {{ car.make }} {{ car.model }}">
+                <span class="vehicle-emblem" aria-hidden="true">LD</span>
+                <span class="hub-label">{{ car.hub.city }}</span>
+                <span class="vehicle-shape" aria-hidden="true"></span>
+            </a>
+            <div class="car-card-content">
+                <p class="car-meta">{{ car.year }} <span aria-hidden="true">·</span> {{ car.seats }} seats <span aria-hidden="true">·</span> {{ car.get_transmission_display }}</p>
+                <h2>{{ car.make }} {{ car.model }}</h2>
+                <p class="car-fuel">{{ car.get_fuel_type_display }} · Pickup at {{ car.hub.name }}</p>
+                <div class="car-card-bottom">
+                    <p class="car-rate"><strong>{{ car.daily_rate|floatformat:2 }}</strong> <span>/ day</span></p>
+                    <a class="quiet-link" href="{% url 'rentals:car-detail' car.pk %}">View car <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-state">
+            <h2>No cars are listed just yet.</h2>
+            <p>Our fleet is getting ready. Please check back soon.</p>
+            <a class="quiet-link" href="{% url 'rentals:home' %}">Back to home <span aria-hidden="true">→</span></a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

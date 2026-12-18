@@ -1,0 +1,82 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F7F5EF">
+    <meta name="description" content="LongDriveGo makes your next road trip easy to plan.">
+    <title>{% block title %}LongDriveGo — Take the long way{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#50665A',
+                        brass: '#A9946D',
+                        clay: '#A77861',
+                        ivory: '#F7F5EF',
+                        charcoal: '#303832'
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="{% static 'rentals/site.css' %}?v=4">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="brand" href="{% url 'rentals:home' %}" aria-label="LongDriveGo home">
+                <span class="brand-mark" aria-hidden="true">LD</span>
+                <span>LongDrive<span class="brand-accent">Go</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="{% url 'rentals:car-list' %}">Cars</a>
+                <a href="{% url 'rentals:home' %}#how-it-works">How it works</a>
+                <a href="#contact">Contact</a>
+                {% if request.user.is_authenticated %}
+                <a href="{% url 'rentals:dashboard' %}">My trips</a>
+                {% if request.user.is_staff %}
+                <a href="{% url 'rentals:staff-dashboard' %}">Staff</a>
+                {% endif %}
+                <form class="nav-logout" method="post" action="{% url 'rentals:logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Sign out</button>
+                </form>
+                {% else %}
+                <a href="{% url 'rentals:login' %}">Sign in</a>
+                {% endif %}
+            </nav>
+            <a class="header-cta" href="{% url 'rentals:car-list' %}">Book a car <span aria-hidden="true">→</span></a>
+        </div>
+    </header>
+    <main id="main">
+        {% if messages %}
+        <div class="flash-messages" role="status">
+            {% for message in messages %}
+            <p class="flash-message flash-{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer" id="contact">
+        <div class="footer-inner">
+            <a class="brand footer-brand" href="{% url 'rentals:home' %}">
+                <span class="brand-mark" aria-hidden="true">LD</span>
+                <span>LongDrive<span class="brand-accent">Go</span></span>
+            </a>
+            <p>Good roads. Great stories. Your next drive starts here.</p>
+            <a href="mailto:hello@longdrivego.com">hello@longdrivego.com</a>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 LongDriveGo</span>
+            <span>Take the long way.</span>
+        </div>
+    </footer>
+</body>
+</html>

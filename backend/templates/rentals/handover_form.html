@@ -1,0 +1,12 @@
+{% extends "rentals/form_page.html" %}
+
+{% block title %}Record handover — LongDriveGo{% endblock %}
+{% block eyebrow %}BOOKING #{{ booking.pk }} · {{ booking.car.make }} {{ booking.car.model }}{% endblock %}
+{% block heading %}Record vehicle handover.{% endblock %}
+{% block intro %}Record the vehicle condition and odometer reading. The booking will advance when the handover is saved.{% endblock %}
+{% block form_actions %}
+<button class="button-primary form-submit" type="submit">Save handover <span aria-hidden="true">→</span></button>
+{% endblock %}
+{% block form_footer %}
+<p class="form-footer"><a href="{% url 'rentals:staff-dashboard' %}">Back to staff dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "rentals/base.html" %}
+
+{% block title %}LongDriveGo — Take the long way{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true">✳</span> YOUR NEXT CHAPTER STARTS ON THE ROAD</p>
+        <h1>More road.<br><em>More life.</em></h1>
+        <p class="hero-description">Find the right car for the long weekend, the big move, or the road that you’ve always wanted to take.</p>
+        <a class="button-primary" href="#fleet">Find your drive <span aria-hidden="true">→</span></a>
+        <p class="hero-note">Easy pickup. Thoughtful service. Room for the unexpected.</p>
+    </div>
+    <div class="hero-art" role="img" aria-label="Illustration of a car on an open road">
+        <div class="sun"></div>
+        <div class="horizon"></div>
+        <div class="road"></div>
+        <div class="road-line"></div>
+        <div class="car">
+            <div class="car-window"></div>
+            <div class="wheel wheel-front"></div>
+            <div class="wheel wheel-back"></div>
+        </div>
+        <span class="art-label">A little further feels right.</span>
+    </div>
+</section>
+
+<section class="trust-strip" aria-label="LongDriveGo benefits">
+    <p>Good cars, ready to go</p><span aria-hidden="true">✳</span>
+    <p>Local pickup hubs</p><span aria-hidden="true">✳</span>
+    <p>Help when you need it</p>
+</section>
+
+<section class="how-section" id="how-it-works">
+    <div class="section-heading">
+        <p class="eyebrow">THE ROAD, MADE SIMPLE</p>
+        <h2>Three steps to <em>out there.</em></h2>
+    </div>
+    <div class="steps-grid">
+        <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Choose your car</h3>
+            <p>Pick a ride that fits the people, places, and plans you have in mind.</p>
+        </article>
+        <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Pick your dates</h3>
+            <p>Set your trip and choose a convenient pickup and drop-off hub.</p>
+        </article>
+        <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Take the long way</h3>
+            <p>Meet us for a simple handover, then make the miles your own.</p>
+        </article>
+    </div>
+</section>
+
+<section class="fleet-preview" id="fleet">
+    <div class="fleet-preview-heading">
+        <div>
+        <p class="eyebrow">A GOOD PLACE TO START</p>
+        <h2>Find your next <em>favorite.</em></h2>
+        </div>
+        <a class="quiet-link" href="{% url 'rentals:car-list' %}">Explore all cars <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="car-grid">
+        {% for car in featured_cars %}
+        <article class="car-card">
+            <a class="car-card-image" href="{% url 'rentals:car-detail' car.pk %}" aria-label="View {{ car.year }} {{ car.make }} {{ car.model }}">
+                <span class="vehicle-emblem" aria-hidden="true">LD</span>
+                <span class="hub-label">{{ car.hub.city }}</span>
+                <span class="vehicle-shape" aria-hidden="true"></span>
+            </a>
+            <div class="car-card-content">
+                <p class="car-meta">{{ car.year }} <span aria-hidden="true">·</span> {{ car.seats }} seats <span aria-hidden="true">·</span> {{ car.get_transmission_display }}</p>
+                <h3>{{ car.make }} {{ car.model }}</h3>
+                <div class="car-card-bottom">
+                    <p class="car-rate"><strong>{{ car.daily_rate|floatformat:2 }}</strong> <span>/ day</span></p>
+                    <a class="quiet-link" href="{% url 'rentals:car-detail' car.pk %}">View car <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-state">
+            <h3>Our first cars are getting ready.</h3>
+            <p>Check back soon or get in touch to plan your next trip.</p>
+            <a class="quiet-link" href="mailto:hello@longdrivego.com">Contact us <span aria-hidden="true">→</span></a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "rentals/base.html" %}
+
+{% block title %}My trips — LongDriveGo{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+    <header class="page-heading dashboard-heading">
+        <div>
+            <p class="eyebrow">YOUR LONGDRIVEGO ACCOUNT</p>
+            <h1 class="page-title">Good to see you, <em>{{ request.user.get_username }}.</em></h1>
+            <p>Keep an eye on your upcoming drives and booking details here.</p>
+        </div>
+        <a class="button-primary" href="{% url 'rentals:car-list' %}">Find a car <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="booking-list">
+        {% for booking in bookings %}
+        <article class="booking-card">
+            <div class="booking-card-heading">
+                <div>
+                    <p class="eyebrow">BOOKING #{{ booking.pk }}</p>
+                    <h2>{{ booking.car.year }} {{ booking.car.make }} {{ booking.car.model }}</h2>
+                </div>
+                <span class="booking-status status-{{ booking.status }}">{{ booking.get_status_display }}</span>
+            </div>
+            <div class="booking-details">
+                <p><span>Pickup</span><strong>{{ booking.starts_at|date:"M j, Y, g:i A" }}</strong><small>{{ booking.pickup_hub.name }}, {{ booking.pickup_hub.city }}</small></p>
+                <p><span>Drop-off</span><strong>{{ booking.ends_at|date:"M j, Y, g:i A" }}</strong><small>{{ booking.dropoff_hub.name }}, {{ booking.dropoff_hub.city }}</small></p>
+                <p><span>Total</span><strong>{{ booking.total_price|floatformat:2 }}</strong></p>
+            </div>
+            {% if booking.status == 'pending' or booking.status == 'confirmed' %}
+            <form method="post" action="{% url 'rentals:cancel-booking' booking.pk %}" class="inline-action">
+                {% csrf_token %}
+                <button class="text-button" type="submit">Cancel booking</button>
+            </form>
+            {% endif %}
+        </article>
+        {% empty %}
+        <div class="empty-state">
+            <h2>No trips booked yet.</h2>
+            <p>Your next story starts with a car and a date.</p>
+            <a class="button-primary" href="{% url 'rentals:car-list' %}">Browse the fleet <span aria-hidden="true">→</span></a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

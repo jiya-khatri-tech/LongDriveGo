@@ -1,0 +1,57 @@
+{% extends "rentals/base.html" %}
+
+{% block title %}Staff dashboard — LongDriveGo{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+    <header class="page-heading dashboard-heading">
+        <div>
+            <p class="eyebrow">LONGDRIVEGO OPERATIONS</p>
+            <h1 class="page-title">Staff <em>dashboard.</em></h1>
+            <p>Review reservations and keep vehicle handovers moving.</p>
+        </div>
+        <div class="stat-row">
+            <span>{{ bookings|length }} recent bookings</span>
+            <span>{{ car_count }} cars · {{ hub_count }} hubs · {{ customer_count }} customers</span>
+        </div>
+    </header>
+    <div class="staff-booking-list">
+        {% for booking in bookings %}
+        <article class="booking-card staff-booking">
+            <div class="booking-card-heading">
+                <div>
+                    <p class="eyebrow">BOOKING #{{ booking.pk }} · {{ booking.user.user.get_username }}</p>
+                    <h2>{{ booking.car.year }} {{ booking.car.make }} {{ booking.car.model }}</h2>
+                </div>
+                <span class="booking-status status-{{ booking.status }}">{{ booking.get_status_display }}</span>
+            </div>
+            <div class="booking-details">
+                <p><span>Pickup</span><strong>{{ booking.starts_at|date:"M j, Y, g:i A" }}</strong><small>{{ booking.pickup_hub.name }}</small></p>
+                <p><span>Drop-off</span><strong>{{ booking.ends_at|date:"M j, Y, g:i A" }}</strong><small>{{ booking.dropoff_hub.name }}</small></p>
+                <p><span>Customer</span><strong>{{ booking.user.user.get_username }}</strong><small>{{ booking.user.user.email }}</small></p>
+            </div>
+            <div class="staff-actions">
+                {% if booking.status == 'pending' %}
+                <form method="post" action="{% url 'rentals:staff-booking-status' booking.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="confirmed">
+                    <button class="button-primary compact-button" type="submit">Confirm booking</button>
+                </form>
+                <form method="post" action="{% url 'rentals:staff-booking-status' booking.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="status" value="cancelled">
+                    <button class="text-button" type="submit">Decline</button>
+                </form>
+                {% elif booking.status == 'confirmed' or booking.status == 'in_progress' %}
+                <a class="quiet-link" href="{% url 'rentals:staff-handover' booking.pk %}">
+                    {% if booking.status == 'confirmed' %}Record pickup{% else %}Record return{% endif %}
+                    <span aria-hidden="true">→</span>
+                </a>
+                {% endif %}
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-state"><h2>No bookings yet.</h2><p>New reservations will appear here.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

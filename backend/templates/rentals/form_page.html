@@ -1,0 +1,27 @@
+{% extends "rentals/base.html" %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-panel">
+        <p class="eyebrow">{% block eyebrow %}LONGDRIVEGO{% endblock %}</p>
+        <h1 class="page-title">{% block heading %}{% endblock %}</h1>
+        <p class="form-intro">{% block intro %}{% endblock %}</p>
+        <form method="post" class="site-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="form-errors">{{ form.non_field_errors }}</div>
+            {% endif %}
+            {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<div class="field-help">{{ field.help_text|safe }}</div>{% endif %}
+                {% if field.errors %}<div class="field-errors">{{ field.errors }}</div>{% endif %}
+            </div>
+            {% endfor %}
+            {% block form_actions %}{% endblock %}
+        </form>
+        {% block form_footer %}{% endblock %}
+    </div>
+</section>
+{% endblock %}
